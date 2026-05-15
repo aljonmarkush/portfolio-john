@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay Bulo | Case Study</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="assets/img/Tab_Profile.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #08080a;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --border: rgba(255, 255, 255, 0.06);
+            --accent: #3b82f6; /* Trust-focused Blue */
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #ececec;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* Tech-Blue Mesh Gradient */
+        .mesh-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.01) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        #progress {
+            position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+            background: linear-gradient(to right, var(--accent), #60a5fa);
+            z-index: 1000;
+        }
+
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .glass:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-8px);
+        }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.9s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .marquee {
+            white-space: nowrap;
+            display: flex;
+            gap: 2rem;
+            font-size: 8rem;
+            font-weight: 800;
+            opacity: 0.02;
+            user-select: none;
+            position: absolute;
+            z-index: -1;
+            top: 20%;
+        }
+
+        .sticky-title { position: sticky; top: 120px; height: fit-content; }
+        
+        .stat-glow { text-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-text">IMACJON — 2026</div>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <div id="progress"></div>
+    <div class="mesh-gradient"></div>
+
+    <nav class="fixed top-0 w-full z-50 px-10 py-8 flex justify-between items-center backdrop-blur-md border-b border-white/5">
+        <a href="index.html" class="text-[10px] font-bold tracking-[0.4em] uppercase opacity-50 hover:opacity-100 transition">← Back</a>
+        <div class="text-[10px] font-bold tracking-[0.4em] opacity-40">GOV-TECH PROJECT / 02</div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6">
+        
+        <section class="min-h-screen flex flex-col justify-center reveal relative">
+            <div class="marquee" id="marquee-text">BARANGAY BULO — LOCAL GOVERNANCE — PUBLIC SERVICE — TABUK CITY —</div>
+            
+            <div class="mb-8 flex gap-3">
+                <span class="px-5 py-2 glass text-[10px] font-bold tracking-widest text-blue-400 uppercase">E-Governance</span>
+                <span class="px-5 py-2 glass text-[10px] font-bold tracking-widest uppercase">Community-Focused</span>
+            </div>
+            
+            <h1 class="text-6xl md:text-[9rem] font-extrabold tracking-tighter leading-none mb-12 text-white">
+                BARANGAY <br> BULO MIS
+            </h1>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 border-t border-white/10 pt-12">
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-3 font-bold">Project</h5>
+                    <p class="text-sm font-medium">Management Info System</p>
+                </div>
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-3 font-bold">Location</h5>
+                    <p class="text-sm font-medium">Tabuk City, Kalinga</p>
+                </div>
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-3 font-bold">Technology</h5>
+                    <p class="text-sm font-medium">PHP, MySQL, XAMPP</p>
+                </div>
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-3 font-bold">Year</h5>
+                    <p class="text-sm font-medium">2026</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 grid grid-cols-1 md:grid-cols-12 gap-6 reveal">
+            <div class="md:col-span-7 glass p-12">
+                <h2 class="text-3xl font-bold mb-8 font-jakarta">The Mission</h2>
+                <p class="text-gray-400 leading-relaxed text-lg font-light">
+                    Transforming a traditional barangay office into a data-driven service hub. The goal was to eliminate physical logs and automate the issuance of <span class="text-white font-medium">Barangay Clearances</span> and resident certifications, ensuring accuracy and speed for every constituent.
+                </p>
+            </div>
+            <div class="md:col-span-5 glass p-12 flex flex-col justify-center bg-blue-500/[0.03]">
+                <h4 class="text-6xl font-black text-blue-500 mb-2 stat-glow">85%</h4>
+                <p class="text-[10px] uppercase tracking-widest font-bold opacity-50">Faster Issuance</p>
+            </div>
+        </section>
+
+        <section class="py-20 grid grid-cols-1 md:grid-cols-12 gap-20">
+            <div class="md:col-span-4 sticky-title">
+                <div class="space-y-6">
+                    <div class="w-12 h-1 bg-blue-600"></div>
+                    <h3 class="text-4xl font-bold text-white leading-tight">Digital <br> Infrastructure</h3>
+                    <p class="text-gray-500 text-sm">Automating the grassroots of Philippine governance.</p>
+                </div>
+            </div>
+
+            <div class="md:col-span-8 space-y-40">
+                <div class="reveal">
+                    <h4 class="text-xl font-bold mb-6 text-white italic tracking-tight">The Bottleneck</h4>
+                    <p class="text-gray-400 leading-loose">Barangay Bulo previously relied on manual record-keeping for over a thousand residents. This led to long waiting times for certifications and difficulties in tracking population demographics for local planning.</p>
+                </div>
+
+                <div class="reveal glass p-2 overflow-hidden aspect-video relative group">
+                    <div class="absolute inset-0 bg-blue-600/5 group-hover:bg-blue-600/10 transition-all duration-700"></div>
+                    <div class="w-full h-full flex items-center justify-center border border-white/5 rounded-2xl">
+                         <span class="text-[10px] font-black uppercase tracking-[1em] opacity-20">MIS Interface Preview</span>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <h4 class="text-xl font-bold mb-6 text-white italic tracking-tight">System Flow & Security</h4>
+                    <p class="text-gray-400 mb-10 leading-loose">I architected a relational database to house resident profiles, household mapping, and issuance history. The system includes a secure admin panel with role-based access to ensure data privacy.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="glass p-8 border-l-4 border-l-blue-600 bg-white/[0.01]">
+                            <h5 class="text-xs font-black mb-3 uppercase text-white">Auto-Clearance</h5>
+                            <p class="text-xs text-gray-500 leading-relaxed">Generates printable, formatted legal documents instantly from resident data.</p>
+                        </div>
+                        <div class="glass p-8 border-l-4 border-l-blue-600 bg-white/[0.01]">
+                            <h5 class="text-xs font-black mb-3 uppercase text-white">Resident Vault</h5>
+                            <p class="text-xs text-gray-500 leading-relaxed">Centralized database for accurate population and household tracking.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-40 border-t border-white/5 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 text-center">
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <h3 class="text-5xl font-black mb-4">1,200+</h3>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-blue-500">Profiles Managed</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <h3 class="text-5xl font-black mb-4">Instant</h3>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-blue-500">Document Generation</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.3s;">
+                    <h3 class="text-5xl font-black mb-4">Secured</h3>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-blue-500">RBAC Admin Panel</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-left group">
+                <p class="text-[9px] font-black uppercase tracking-widest text-gray-600 mb-4">Up Next</p>
+                <a href="case-study-swa.html" class="text-4xl font-bold group-hover:text-blue-500 transition-all duration-500">Institutional Platform →</a>
+            </div>
+            <div class="flex gap-8 opacity-30 text-[10px] font-black tracking-widest uppercase">
+                <a href="#" class="hover:text-blue-500 transition">GitHub</a>
+                <a href="#" class="hover:text-blue-500 transition">LinkedIn</a>
+            </div>
+            <p class="text-[9px] opacity-20 uppercase font-black tracking-widest">© 2026 JON DEV / MIS SOLUTIONS</p>
+        </footer>
+    </main>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progress").style.width = scrolled + "%";
+            
+            const marquee = document.getElementById('marquee-text');
+            marquee.style.transform = `translateX(-${winScroll * 0.15}px)`;
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

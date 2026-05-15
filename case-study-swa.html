@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWA Case Study | Modern Minimalist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="assets/img/Tab_Profile.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --accent: #8a4fff;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #efefef;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Applying the compressed tracking and heavy weight to headings */
+        h1, h2, h3, .font-jakarta { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            letter-spacing: -0.05em; /* Matches the screenshot kerning */
+        }
+
+        .mesh-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(138, 79, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.02) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        #progress {
+            position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+            background: linear-gradient(to right, var(--accent), #fff);
+            z-index: 1000;
+            transition: width 0.1s ease-out;
+        }
+
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease;
+        }
+
+        .glass:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .marquee {
+            white-space: nowrap;
+            display: flex;
+            gap: 2rem;
+            font-size: 8rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            opacity: 0.03;
+            user-select: none;
+            position: absolute;
+            z-index: -1;
+        }
+
+        .sticky-title { position: sticky; top: 100px; height: fit-content; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-text">IMACJON — 2026</div>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <div id="progress"></div>
+    <div class="mesh-gradient"></div>
+
+    <nav class="fixed top-0 w-full z-50 px-8 py-6 flex justify-between items-center backdrop-blur-md border-b border-white/5">
+        <a href="index.html" class="text-[10px] font-bold tracking-widest uppercase opacity-60 hover:opacity-100 transition">← Back to Works</a>
+        <div class="text-[10px] font-bold tracking-[0.4em] opacity-40 uppercase">Case Study v.26</div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6">
+        
+        <section class="h-screen flex flex-col justify-center reveal relative">
+            <div class="marquee" id="marquee-text">SAINT WILLIAM'S ACADEMY — DIGITAL TRANSFORMATION — 2026 —</div>
+            
+            <div class="mb-6 flex gap-3">
+                <span class="px-4 py-1.5 glass text-[10px] font-black tracking-widest text-purple-400 uppercase">Institutional</span>
+                <span class="px-4 py-1.5 glass text-[10px] font-black tracking-widest uppercase">Secured</span>
+            </div>
+            
+            <h1 class="text-7xl md:text-[9.5rem] font-black tracking-[-0.05em] leading-[0.85] mb-10 text-white uppercase">
+                Saint <br> Williams
+            </h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-t border-white/10 pt-10">
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-2 font-bold">Role</h5>
+                    <p class="text-sm font-bold uppercase">Lead Full-Stack Developer</p>
+                </div>
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-2 font-bold">Duration</h5>
+                    <p class="text-sm font-bold uppercase">Feb — May 2026</p>
+                </div>
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-2 font-bold">Stack</h5>
+                    <p class="text-sm font-bold uppercase">PHP 8.x, MySQL, Tailwind</p>
+                </div>
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-2 font-bold">Focus</h5>
+                    <p class="text-sm font-bold uppercase">Security & CMS Design</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 grid grid-cols-1 md:grid-cols-12 gap-6 reveal">
+            <div class="md:col-span-8 glass p-12">
+                <h2 class="text-4xl font-black mb-6 uppercase">The Objective</h2>
+                <p class="text-gray-400 leading-relaxed text-lg font-light">
+                    Establish a modern digital identity for a 75-year-old institution. The challenge was bridging the gap between legacy paper workflows and high-end modern web standards, specifically for regions with limited bandwidth.
+                </p>
+            </div>
+            <div class="md:col-span-4 glass p-12 flex flex-col justify-center text-center">
+                <h4 class="text-6xl font-black text-purple-500 mb-2">+70%</h4>
+                <p class="text-[10px] uppercase tracking-widest font-bold opacity-40">Admin Efficiency</p>
+            </div>
+        </section>
+
+        <section class="py-20 grid grid-cols-1 md:grid-cols-12 gap-20">
+            <div class="md:col-span-4 sticky-title hidden md:block">
+                <div class="space-y-4">
+                    <div class="text-[10px] font-black text-purple-500 tracking-widest uppercase">Process</div>
+                    <h3 class="text-5xl font-black text-white leading-tight uppercase">From Audit <br> To Architecture</h3>
+                </div>
+            </div>
+
+            <div class="md:col-span-8 space-y-40">
+                
+                <div class="reveal">
+                    <h4 class="text-2xl font-black mb-6 text-white flex items-center gap-4 uppercase">
+                        <span class="w-8 h-px bg-white/20"></span> Problem Statement
+                    </h4>
+                    <p class="text-gray-400 leading-loose">Educational institutions in provincial regions struggle with slow-loading, cluttered sites and manual records. Saint William’s Academy needed a high-performance hub that worked seamlessly on mobile data in Tabuk City.</p>
+                </div>
+
+                <div class="reveal glass p-2 overflow-hidden">
+                    <div class="aspect-video bg-[#111] rounded-2xl flex items-center justify-center border border-white/5 italic opacity-20">
+                        [ Dashboard System Mockup Placeholder ]
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <h4 class="text-2xl font-black mb-6 text-white flex items-center gap-4 uppercase">
+                        <span class="w-8 h-px bg-white/20"></span> Solution: Security & CMS
+                    </h4>
+                    <p class="text-gray-400 mb-8 leading-loose">Developed a modular PHP backend featuring a custom CMS. Implemented 2FA security using Google Authenticator and optimized assets using Vite to guarantee sub-2s load times.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-6 glass bg-white/[0.01]">
+                            <h5 class="text-xs font-black mb-2 uppercase text-white">Soft UI CMS</h5>
+                            <p class="text-xs text-gray-500 font-bold uppercase">Centralized CRUD for non-technical admins.</p>
+                        </div>
+                        <div class="p-6 glass bg-white/[0.01]">
+                            <h5 class="text-xs font-black mb-2 uppercase text-white">2FA Hardening</h5>
+                            <p class="text-xs text-gray-500 font-bold uppercase">Encrypted institutional record protection.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="py-40 border-t border-white/5 reveal text-center">
+            <p class="text-[10px] font-black uppercase tracking-[0.5em] text-gray-600 mb-10">Outcome & Impact</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <h3 class="text-7xl font-black mb-4 tracking-tighter">95%</h3>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-purple-500">Lighthouse Score</p>
+                </div>
+                <div>
+                    <h3 class="text-7xl font-black mb-4 tracking-tighter">Secured</h3>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-purple-500">2FA Integrated</p>
+                </div>
+                <div>
+                    <h3 class="text-7xl font-black mb-4 tracking-tighter">Responsive</h3>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-purple-500">Mobile-First Logic</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-left">
+                <p class="text-[10px] font-black uppercase tracking-widest text-gray-600 mb-4">Next Project</p>
+                <a href="#" class="text-4xl font-black uppercase hover:text-purple-500 transition tracking-tighter">Barangay Management →</a>
+            </div>
+            <div class="flex gap-6 opacity-40 text-[10px] font-black tracking-widest uppercase">
+                <a href="https://github.com/aljonmarkush" target="_blank" class="hover:text-white transition">GitHub</a>
+                <a href="https://www.linkedin.com/in/john-palangeo-46aaa1277/" target="_blank" class="hover:text-white transition">LinkedIn</a>
+                <a href="https://www.instagram.com/yen_.005/" target="_blank" class="hover:text-white transition">@yen_.005</a>
+            </div>
+            <p class="text-[10px] opacity-20 uppercase font-black tracking-widest">© 2026 Jon Dev</p>
+        </footer>
+    </main>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progress").style.width = scrolled + "%";
+            
+            const marquee = document.getElementById('marquee-text');
+            marquee.style.transform = `translateX(-${winScroll * 0.2}px)`;
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STCI SSC | Case Study</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="assets/img/Tab_Profile.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050508;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --accent: #6366f1; /* Indigo for Student Leadership */
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #efefef;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* Animated Mesh Gradient Background */
+        .mesh-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(168, 85, 247, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(30, 64, 175, 0.03) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* Scroll Progress Bar */
+        #progress {
+            position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+            background: linear-gradient(to right, var(--accent), #a855f7);
+            z-index: 1000;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Glassmorphism & Animations */
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease;
+        }
+
+        .glass:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Marquee Text */
+        .marquee {
+            white-space: nowrap;
+            display: flex;
+            gap: 2rem;
+            font-size: 8rem;
+            font-weight: 800;
+            opacity: 0.03;
+            user-select: none;
+            position: absolute;
+            z-index: -1;
+        }
+
+        .sticky-title { position: sticky; top: 100px; height: fit-content; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-text">IMACJON — 2026</div>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <div id="progress"></div>
+    <div class="mesh-gradient"></div>
+
+    <nav class="fixed top-0 w-full z-50 px-8 py-6 flex justify-between items-center backdrop-blur-md border-b border-white/5">
+        <a href="index.html" class="text-[10px] font-bold tracking-widest uppercase opacity-60 hover:opacity-100 transition">← Back to Works</a>
+        <div class="text-[10px] font-bold tracking-[0.4em] opacity-40">CASE STUDY V.26</div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6">
+        
+        <section class="h-screen flex flex-col justify-center reveal relative">
+            <div class="marquee" id="marquee-text">STCI STUDENT COUNCIL — DIGITAL TRANSPARENCY — 2026 —</div>
+            
+            <div class="mb-6 flex gap-3">
+                <span class="px-4 py-1.5 glass text-[10px] font-bold tracking-widest text-indigo-400 uppercase">Governance</span>
+                <span class="px-4 py-1.5 glass text-[10px] font-bold tracking-widest uppercase">Student-Centric</span>
+            </div>
+            
+            <h1 class="text-7xl md:text-[9.5rem] font-extrabold tracking-tighter leading-none mb-10 text-white">
+                STCI <br> SSC HUB
+            </h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-t border-white/10 pt-10">
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-2">Role</h5>
+                    <p class="text-sm font-medium">Lead Developer</p>
+                </div>
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-2">Platform</h5>
+                    <p class="text-sm font-medium">Official Student Portal</p>
+                </div>
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-2">Stack</h5>
+                    <p class="text-sm font-medium">PHP 8.x, MySQL, Tailwind</p>
+                </div>
+                <div>
+                    <h5 class="text-[9px] uppercase tracking-widest opacity-40 mb-2">Focus</h5>
+                    <p class="text-sm font-medium">Accessibility & CMS</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 grid grid-cols-1 md:grid-cols-12 gap-6 reveal">
+            <div class="md:col-span-8 glass p-12">
+                <h2 class="text-3xl font-bold mb-6">The Objective</h2>
+                <p class="text-gray-400 leading-relaxed text-lg font-light">
+                    The STCI Supreme Student Council needed a centralized digital hub to bridge the communication gap between the administration and the student body. We engineered a platform that simplifies event management and real-time announcements.
+                </p>
+            </div>
+            <div class="md:col-span-4 glass p-12 flex flex-col justify-center text-center">
+                <h4 class="text-5xl font-black text-indigo-500 mb-2">100%</h4>
+                <p class="text-[10px] uppercase tracking-widest font-bold opacity-40">Mobile Optimized</p>
+            </div>
+        </section>
+
+        <section class="py-20 grid grid-cols-1 md:grid-cols-12 gap-20">
+            <div class="md:col-span-4 sticky-title hidden md:block">
+                <div class="space-y-4">
+                    <div class="text-[10px] font-bold text-indigo-500 tracking-widest uppercase">The Build</div>
+                    <h3 class="text-4xl font-bold text-white leading-tight">Architecture of <br> Engagement</h3>
+                </div>
+            </div>
+
+            <div class="md:col-span-8 space-y-40">
+                <div class="reveal">
+                    <h4 class="text-xl font-bold mb-6 text-white flex items-center gap-4">
+                        <span class="w-8 h-px bg-white/20"></span> Problem Statement
+                    </h4>
+                    <p class="text-gray-400 leading-loose">Information at STCI was often scattered across social media and physical bulletin boards. Students needed a "single source of truth" for academic calendars, forms, and council announcements that didn't consume heavy data.</p>
+                </div>
+
+                <div class="reveal glass p-2 overflow-hidden">
+                    <div class="aspect-video bg-[#0d0d12] rounded-2xl flex items-center justify-center border border-white/5 italic opacity-20">
+                        [ SSC Portal Mockup Placeholder ]
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <h4 class="text-xl font-bold mb-6 text-white flex items-center gap-4">
+                        <span class="w-8 h-px bg-white/20"></span> Solutions: Real-time & Reach
+                    </h4>
+                    <p class="text-gray-400 mb-8 leading-loose">I built a modular dashboard for SSC officers to post updates without touching code. By implementing a lightweight PHP-based backend, the site stays fast even on standard 4G mobile connections.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-6 glass bg-white/[0.01]">
+                            <h5 class="text-xs font-bold mb-2 uppercase text-white">Announcement Hub</h5>
+                            <p class="text-xs text-gray-500">Real-time CMS for council updates.</p>
+                        </div>
+                        <div class="p-6 glass bg-white/[0.01]">
+                            <h5 class="text-xs font-bold mb-2 uppercase text-white">Form Vault</h5>
+                            <p class="text-xs text-gray-500">Digitized student forms for easier access.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-40 border-t border-white/5 reveal text-center">
+            <p class="text-[10px] font-bold uppercase tracking-[0.5em] text-gray-600 mb-10">Outcome & Impact</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <h3 class="text-6xl font-black mb-4">Fast</h3>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-indigo-500">Server Response</p>
+                </div>
+                <div>
+                    <h3 class="text-6xl font-black mb-4">Active</h3>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-indigo-400">Student Portal</p>
+                </div>
+                <div>
+                    <h3 class="text-6xl font-black mb-4">Clean</h3>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-indigo-500">Modern UX</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-left">
+                <p class="text-[10px] font-black uppercase tracking-widest text-gray-600 mb-4 font-jakarta">Next Project</p>
+                <a href="case-study-bulo.html" class="text-3xl font-bold hover:text-indigo-500 transition">Barangay Management →</a>
+            </div>
+            <div class="flex gap-6 opacity-40 text-[10px] font-bold tracking-widest uppercase">
+                <a href="#" class="hover:text-white transition">GitHub</a>
+                <a href="#" class="hover:text-white transition">LinkedIn</a>
+            </div>
+            <p class="text-[10px] opacity-20 uppercase font-bold tracking-widest">© 2026 Jon Dev</p>
+        </footer>
+    </main>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progress").style.width = scrolled + "%";
+            
+            const marquee = document.getElementById('marquee-text');
+            marquee.style.transform = `translateX(-${winScroll * 0.2}px)`;
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
